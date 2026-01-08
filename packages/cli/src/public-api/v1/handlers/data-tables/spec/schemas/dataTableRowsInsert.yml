@@ -1,0 +1,28 @@
+type: object
+additionalProperties: false
+required:
+  - data
+properties:
+  data:
+    type: array
+    description: Array of row objects to insert. Each object should have keys matching column names.
+    items:
+      type: object
+      additionalProperties: true
+    minItems: 1
+    example:
+      - email: john@example.com
+        name: John Doe
+        age: 30
+      - email: jane@example.com
+        name: Jane Doe
+        age: 25
+  returnType:
+    type: string
+    description: What to return after insertion.
+    enum:
+      - all
+      - count
+      - id
+    default: count
+    example: id

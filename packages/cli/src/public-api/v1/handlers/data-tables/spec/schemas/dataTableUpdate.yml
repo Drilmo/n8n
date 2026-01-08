@@ -1,0 +1,11 @@
+type: object
+additionalProperties: false
+required:
+  - name
+properties:
+  name:
+    type: string
+    description: New name for the data table.
+    example: updated_customers
+    minLength: 1
+    maxLength: 128

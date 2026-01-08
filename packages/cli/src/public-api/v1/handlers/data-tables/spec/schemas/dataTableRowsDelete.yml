@@ -1,0 +1,12 @@
+type: object
+additionalProperties: false
+required:
+  - filter
+properties:
+  filter:
+    $ref: './dataTableFilter.yml'
+  returnData:
+    type: boolean
+    description: Whether to return the deleted rows.
+    default: false
+    example: false

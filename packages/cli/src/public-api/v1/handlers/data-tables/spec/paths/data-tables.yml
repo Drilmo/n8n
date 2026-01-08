@@ -1,0 +1,67 @@
+post:
+  x-eov-operation-id: createDataTable
+  x-eov-operation-handler: v1/handlers/data-tables/data-tables.handler
+  tags:
+    - Data Tables
+  summary: Create a data table
+  description: Create a new data table in a project.
+  parameters:
+    - name: projectId
+      in: query
+      description: The ID of the project to create the data table in. Required.
+      required: true
+      schema:
+        type: string
+        example: VmwOO9HeTEj20kxM
+  requestBody:
+    description: Data table object to create.
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/dataTableCreate.yml'
+    required: true
+  responses:
+    '201':
+      description: Data table created successfully.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/dataTable.yml'
+    '400':
+      $ref: '../../../../shared/spec/responses/badRequest.yml'
+    '401':
+      $ref: '../../../../shared/spec/responses/unauthorized.yml'
+    '403':
+      $ref: '../../../../shared/spec/responses/forbidden.yml'
+    '404':
+      $ref: '../../../../shared/spec/responses/notFound.yml'
+    '409':
+      $ref: '../../../../shared/spec/responses/conflict.yml'
+get:
+  x-eov-operation-id: getDataTables
+  x-eov-operation-handler: v1/handlers/data-tables/data-tables.handler
+  tags:
+    - Data Tables
+  summary: Retrieve all data tables
+  description: Retrieve all data tables. Optionally filter by project ID.
+  parameters:
+    - $ref: '../../../../shared/spec/parameters/limit.yml'
+    - $ref: '../../../../shared/spec/parameters/cursor.yml'
+    - name: projectId
+      in: query
+      description: Filter data tables by project ID.
+      required: false
+      schema:
+        type: string
+        example: VmwOO9HeTEj20kxM
+  responses:
+    '200':
+      description: Operation successful.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/dataTableList.yml'
+    '401':
+      $ref: '../../../../shared/spec/responses/unauthorized.yml'
+    '403':
+      $ref: '../../../../shared/spec/responses/forbidden.yml'

@@ -1,0 +1,85 @@
+get:
+  x-eov-operation-id: getDataTable
+  x-eov-operation-handler: v1/handlers/data-tables/data-tables.handler
+  tags:
+    - Data Tables
+  summary: Retrieve a data table
+  description: Retrieve a data table by ID, including its schema (columns).
+  parameters:
+    - $ref: '../schemas/parameters/dataTableId.yml'
+  responses:
+    '200':
+      description: Operation successful.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/dataTable.yml'
+    '401':
+      $ref: '../../../../shared/spec/responses/unauthorized.yml'
+    '403':
+      $ref: '../../../../shared/spec/responses/forbidden.yml'
+    '404':
+      $ref: '../../../../shared/spec/responses/notFound.yml'
+put:
+  x-eov-operation-id: updateDataTable
+  x-eov-operation-handler: v1/handlers/data-tables/data-tables.handler
+  tags:
+    - Data Tables
+  summary: Update a data table
+  description: Update a data table's properties (currently supports renaming).
+  parameters:
+    - $ref: '../schemas/parameters/dataTableId.yml'
+  requestBody:
+    description: Updated data table object.
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/dataTableUpdate.yml'
+    required: true
+  responses:
+    '200':
+      description: Data table updated successfully.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: true
+    '400':
+      $ref: '../../../../shared/spec/responses/badRequest.yml'
+    '401':
+      $ref: '../../../../shared/spec/responses/unauthorized.yml'
+    '403':
+      $ref: '../../../../shared/spec/responses/forbidden.yml'
+    '404':
+      $ref: '../../../../shared/spec/responses/notFound.yml'
+    '409':
+      $ref: '../../../../shared/spec/responses/conflict.yml'
+delete:
+  x-eov-operation-id: deleteDataTable
+  x-eov-operation-handler: v1/handlers/data-tables/data-tables.handler
+  tags:
+    - Data Tables
+  summary: Delete a data table
+  description: Delete a data table by ID. This will permanently delete all data in the table.
+  parameters:
+    - $ref: '../schemas/parameters/dataTableId.yml'
+  responses:
+    '200':
+      description: Data table deleted successfully.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: true
+    '401':
+      $ref: '../../../../shared/spec/responses/unauthorized.yml'
+    '403':
+      $ref: '../../../../shared/spec/responses/forbidden.yml'
+    '404':
+      $ref: '../../../../shared/spec/responses/notFound.yml'

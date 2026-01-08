@@ -1,0 +1,10 @@
+type: object
+properties:
+  data:
+    type: array
+    items:
+      $ref: './dataTableRow.yml'
+  count:
+    type: integer
+    description: Total number of rows matching the query.
+    example: 100

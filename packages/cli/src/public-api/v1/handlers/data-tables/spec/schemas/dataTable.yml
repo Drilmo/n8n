@@ -1,0 +1,35 @@
+type: object
+additionalProperties: false
+required:
+  - name
+properties:
+  id:
+    type: string
+    readOnly: true
+    description: Unique identifier of the data table.
+    example: 2tUt1wbLX592XDdX
+  name:
+    type: string
+    description: Name of the data table.
+    example: customers
+    minLength: 1
+    maxLength: 128
+  columns:
+    type: array
+    items:
+      $ref: './dataTableColumn.yml'
+    description: Array of columns in the data table.
+  projectId:
+    type: string
+    description: ID of the project this data table belongs to.
+    example: VmwOO9HeTEj20kxM
+  createdAt:
+    type: string
+    format: date-time
+    readOnly: true
+    description: Timestamp when the data table was created.
+  updatedAt:
+    type: string
+    format: date-time
+    readOnly: true
+    description: Timestamp when the data table was last updated.

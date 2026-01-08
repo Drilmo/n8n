@@ -1,0 +1,25 @@
+type: object
+additionalProperties: false
+required:
+  - filter
+  - data
+properties:
+  filter:
+    $ref: './dataTableFilter.yml'
+  data:
+    type: object
+    additionalProperties: true
+    description: Object with column names as keys and new values. Only specified columns will be updated.
+    example:
+      name: Updated Name
+      age: 31
+  returnData:
+    type: boolean
+    description: Whether to return the updated rows.
+    default: false
+    example: true
+  dryRun:
+    type: boolean
+    description: If true, simulates the update without making changes and returns affected rows.
+    default: false
+    example: false

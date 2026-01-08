@@ -204,3 +204,86 @@ export declare namespace AuditRequest {
 		{ additionalOptions?: { categories?: Risk.Category[]; daysAbandonedWorkflow?: number } }
 	>;
 }
+
+// ----------------------------------
+//           /data-tables
+// ----------------------------------
+
+export declare namespace DataTableRequest {
+	type GetAll = AuthenticatedRequest<
+		{},
+		{},
+		{},
+		{
+			limit?: number;
+			cursor?: string;
+			offset?: number;
+			projectId?: string;
+		}
+	>;
+
+	type Create = AuthenticatedRequest<
+		{},
+		{},
+		{
+			name: string;
+			columns: Array<{ name: string; type: 'string' | 'number' | 'boolean' | 'date' }>;
+		},
+		{ projectId: string }
+	>;
+
+	type Get = AuthenticatedRequest<{ id: string }>;
+
+	type Update = AuthenticatedRequest<{ id: string }, {}, { name: string }>;
+
+	type Delete = AuthenticatedRequest<{ id: string }>;
+
+	type GetRows = AuthenticatedRequest<
+		{ id: string },
+		{},
+		{},
+		{
+			skip?: number;
+			take?: number;
+			filter?: string;
+			sortBy?: string;
+		}
+	>;
+
+	type InsertRows = AuthenticatedRequest<
+		{ id: string },
+		{},
+		{
+			data: Array<Record<string, unknown>>;
+			returnType?: 'all' | 'count' | 'id';
+		}
+	>;
+
+	type UpdateRows = AuthenticatedRequest<
+		{ id: string },
+		{},
+		{
+			filter: {
+				type: 'and' | 'or';
+				filters: Array<{
+					columnName: string;
+					condition: string;
+					value: unknown;
+				}>;
+			};
+			data: Record<string, unknown>;
+			returnData?: boolean;
+			dryRun?: boolean;
+		}
+	>;
+
+	type DeleteRows = AuthenticatedRequest<
+		{ id: string },
+		{},
+		{},
+		{
+			filter: string;
+			returnData?: string;
+		}
+	>;
+}

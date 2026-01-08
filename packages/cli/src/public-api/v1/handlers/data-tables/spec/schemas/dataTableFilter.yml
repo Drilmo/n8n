@@ -1,0 +1,49 @@
+type: object
+additionalProperties: false
+required:
+  - type
+  - filters
+properties:
+  type:
+    type: string
+    description: Logical operator to combine filters.
+    enum:
+      - and
+      - or
+    example: and
+  filters:
+    type: array
+    description: Array of filter conditions.
+    items:
+      type: object
+      required:
+        - columnName
+        - condition
+        - value
+      properties:
+        columnName:
+          type: string
+          description: Name of the column to filter on.
+          example: email
+        condition:
+          type: string
+          description: Filter condition operator.
+          enum:
+            - eq
+            - neq
+            - like
+            - ilike
+            - gt
+            - gte
+            - lt
+            - lte
+          example: eq
+        value:
+          description: Value to compare against.
+          oneOf:
+            - type: string
+            - type: number
+            - type: boolean
+            - type: 'null'
+          example: john@example.com
+    minItems: 1

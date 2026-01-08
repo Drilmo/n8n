@@ -1,0 +1,30 @@
+type: object
+additionalProperties: false
+required:
+  - name
+  - type
+properties:
+  id:
+    type: string
+    readOnly: true
+    description: Unique identifier of the column.
+    example: 2tUt1wbLX592XDdX
+  name:
+    type: string
+    description: Name of the column. Must start with a letter and contain only letters, numbers, and underscores.
+    example: email
+    pattern: '^[a-zA-Z][a-zA-Z0-9_]*$'
+    maxLength: 63
+  type:
+    type: string
+    description: Data type of the column.
+    enum:
+      - string
+      - number
+      - boolean
+      - date
+    example: string
+  index:
+    type: integer
+    description: Position index of the column.
+    example: 0

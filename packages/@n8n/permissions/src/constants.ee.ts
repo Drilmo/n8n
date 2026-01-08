@@ -67,6 +67,7 @@ export const API_KEY_RESOURCES = {
 	credential: ['create', 'update', 'move', 'delete'] as const,
 	sourceControl: ['pull'] as const,
 	workflowTags: ['update', 'list'] as const,
+	dataTable: ['create', 'read', 'update', 'delete', 'list'] as const,
 } as const;
 
 export const PROJECT_OWNER_ROLE_SLUG = 'project:personalOwner';

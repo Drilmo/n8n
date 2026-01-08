@@ -40,6 +40,11 @@ export const OWNER_API_KEY_SCOPES: ApiKeyScope[] = [
 	'credential:update',
 	'credential:move',
 	'credential:delete',
+	'dataTable:create',
+	'dataTable:read',
+	'dataTable:update',
+	'dataTable:delete',
+	'dataTable:list',
 ];
 
 export const ADMIN_API_KEY_SCOPES: ApiKeyScope[] = OWNER_API_KEY_SCOPES;
@@ -67,6 +72,11 @@ export const MEMBER_API_KEY_SCOPES: ApiKeyScope[] = [
 	'credential:update',
 	'credential:move',
 	'credential:delete',
+	'dataTable:create',
+	'dataTable:read',
+	'dataTable:update',
+	'dataTable:delete',
+	'dataTable:list',
 ];
 
 export const CHAT_USER_API_KEY_SCOPES: ApiKeyScope[] = [];
